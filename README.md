@@ -1,371 +1,307 @@
 # Python Calculator CLI
 
-A robust command-line calculator written in Python, designed for fast arithmetic, safe input handling, and a clear user experience.
+A terminal calculator built in Python with a Rich UI, expression evaluation, and many math functions (trigonometry, logarithms, combinatorics, random, conversions, constants, and more).
 
-> **Repository:** `DevMuhammadHussnain/Python-Calculator-CLI`
+> Repository: `DevMuhammadHussnain/Python-Calculator-CLI`
 
 ---
 
 ## Table of Contents
 
-- [Overview](#overview)
-- [Project Goals](#project-goals)
-- [Features](#features)
-- [Project Structure](#project-structure)
+- [What this project is](#what-this-project-is)
+- [Real project structure](#real-project-structure)
+- [Tech stack](#tech-stack)
+- [How it works](#how-it-works)
 - [Requirements](#requirements)
-- [Installation](#installation)
-- [Usage](#usage)
-  - [Interactive Mode](#interactive-mode)
-  - [One-Line Expression Mode](#one-line-expression-mode)
-  - [Examples](#examples)
-- [Supported Operations](#supported-operations)
-- [Input Rules & Validation](#input-rules--validation)
-- [Warnings & Safety Notes](#warnings--safety-notes)
-- [Possible Errors & Troubleshooting](#possible-errors--troubleshooting)
-- [Edge Cases](#edge-cases)
-- [Testing Guide](#testing-guide)
-- [Performance Notes](#performance-notes)
-- [Limitations](#limitations)
-- [Roadmap](#roadmap)
-- [Contributing](#contributing)
+- [Install and run](#install-and-run)
+- [Commands](#commands)
+- [Expression examples](#expression-examples)
+- [Supported functions and constants](#supported-functions-and-constants)
+- [Warnings and security notes](#warnings-and-security-notes)
+- [Possible errors and why they happen](#possible-errors-and-why-they-happen)
+- [Known limitations](#known-limitations)
 - [License](#license)
-- [Author](#author)
 
 ---
 
-## Overview
+## What this project is
 
-**Python Calculator CLI** is a terminal-based calculator project that focuses on:
+This is an **interactive calculator shell**.
+You type expressions like:
 
-- Simplicity for end users
-- Readable, maintainable Python code
-- Better error messages for invalid input
-- Reliable behavior for common arithmetic workflows
+- `2 + 5 * 10`
+- `sqrt(25)`
+- `sin(pi / 2)`
+- `randint(1, 100)`
 
-This project is ideal for beginners learning Python input/output, conditionals, loops, functions, and exception handling.
+and the app evaluates them, then prints the result in a styled output panel.
 
----
-
-## Project Goals
-
-1. Provide a lightweight command-line calculator.
-2. Minimize crashes from user input mistakes.
-3. Offer clear and actionable error feedback.
-4. Keep the codebase beginner-friendly and extensible.
+It is not a basic 2-number calculator prompt. It is an expression-based evaluator.
 
 ---
 
-## Features
-
-- Basic arithmetic operations:
-  - Addition
-  - Subtraction
-  - Multiplication
-  - Division
-- Optional extended operations (if implemented in code):
-  - Power/exponentiation
-  - Modulus
-  - Floor division
-  - Percentage
-- Interactive loop for multiple calculations
-- Exit command support
-- Input validation with defensive error handling
-- Human-readable result formatting
-
----
-
-## Project Structure
-
-> The exact structure may vary depending on your latest commits.
+## Real project structure
 
 ```text
 Python-Calculator-CLI/
-├─ calculator.py / main.py / app.py   # Core calculator script
-├─ README.md                           # Project documentation
-└─ (optional) tests/                  # Unit tests (if added)
+├─ Main/
+│  ├─ main.py
+│  └─ Modules/
+│     ├─ __init__.py
+│     ├─ Services/
+│     │  ├─ Cacl.py
+│     │  ├─ Restrict.py
+│     │  └─ __init__.py
+│     └─ UI/
+│        ├─ control.py
+│        ├─ Menu.py
+│        └─ __init__.py
+├─ LICENSE
+└─ README.md
 ```
 
-If your main file has a different name, update command examples in this README accordingly.
+---
+
+## Tech stack
+
+- **Language:** Python
+- **UI library:** [Rich](https://github.com/Textualize/rich)
+- **Math backend:** Python `math` module
+- **Random backend:** Python `random` module
+
+---
+
+## How it works
+
+1. `Main/main.py` starts the app and initializes:
+   - `Cacl()` for expression evaluation
+   - `Control()` for splash/result UI
+   - `ShowMenu()` for help screen
+2. User enters a command or expression in a loop.
+3. Special commands:
+   - `help` → displays function/operator help panel
+   - `clear` → clears terminal
+   - `exit` → exits app
+4. Other input is evaluated by:
+   - `Main/Modules/Services/Cacl.py`
+   - using `eval(expression, {"__builtins__": None}, allowed_functions)`
+5. Allowed symbols/functions/constants are defined in:
+   - `Main/Modules/Services/Restrict.py` (`VerifyReg.Allow_`)
 
 ---
 
 ## Requirements
 
-- Python **3.8+** recommended
-- Works on:
-  - Windows (PowerShell / CMD)
-  - Linux
-  - macOS
+- Python **3.8+** (3.10+ recommended for broad math function compatibility)
+- `rich` library
 
-No third-party libraries are required for basic functionality.
+Install dependency:
+
+```bash
+pip install rich
+```
 
 ---
 
-## Installation
-
-### 1) Clone the repository
+## Install and run
 
 ```bash
 git clone https://github.com/DevMuhammadHussnain/Python-Calculator-CLI.git
-cd Python-Calculator-CLI
+cd Python-Calculator-CLI/Main
+python main.py
 ```
 
-### 2) Run the calculator
+> Important: run from the `Main` directory so imports like `from Modules import *` work as expected.
+
+---
+
+## Commands
+
+Inside the running app:
+
+- `help` → show full help menu
+- `clear` → clear screen
+- `exit` → quit calculator
+
+Any other input is treated as an expression.
+
+---
+
+## Expression examples
+
+```text
+2 + 5 * 10
+(2 + 5) * 10
+sqrt(25)
+sin(pi / 2)
+pow(2, 10)
+fact(5)
+log10(1000)
+gcd(48, 18)
+randint(1, 100)
+is_allowed("sqrt")
+```
+
+---
+
+## Supported functions and constants
+
+These come directly from `VerifyReg.Allow_` in `Restrict.py`.
+
+### Arithmetic / operators
+
+- `+`, `-`, `*`, `/`, `%`, `**`, parentheses `( )`
+
+### Trigonometric
+
+- `sin`, `cos`, `tan`
+- `asin`, `acos`, `atan`
+- Degree variants: `sind`, `cosd`, `tand`
+
+### Hyperbolic
+
+- `sinh`, `cosh`, `tanh`
+- `asinh`, `acosh`, `atanh`
+- `sech`, `csch`, `coth`
+
+### Logarithms and exponentials
+
+- `log`, `log10`, `log2`, `ln`
+- `exp`, `pow`
+
+### Roots and rounding
+
+- `sqrt`, `cbrt`, `proot`
+- `ceil`, `floor`, `round`, `trunc`
+
+### Combinatorics
+
+- `fact`, `factorial`, `perm`, `comb`
+
+### Number / utility
+
+- `gcd`, `lcm`
+- `abs`, `fabs`, `copysign`
+- `degrees`, `radians`
+- `hypot`, `dist`
+- `prod`, `sum`, `max`, `min`, `fsum`
+- `remainder`, `fmod`, `mod`
+- `isfinite`, `isinf`, `isnan`, `isclose`
+- `gamma`, `lgamma`, `erf`, `erfc`
+
+### Random
+
+- `rand`, `randint`, `uniform`
+
+### Conversions
+
+- `bin`, `oct`, `hex`
+- `int`, `float`
+
+### Constants
+
+- `pi`, `PI`, `e`, `tau`, `inf`, `nan`
+
+### Utility checker
+
+- `is_allowed(name_or_function)`
+
+---
+
+## Warnings and security notes
+
+### 1) `eval()` is used
+
+The calculator evaluates user input with Python `eval`.
+Although builtins are disabled (`"__builtins__": None`) and only allowed names are exposed, `eval` is still sensitive and should be treated carefully.
+
+### 2) Domain/math errors can occur
+
+Some valid-looking expressions can fail mathematically, for example:
+
+- `sqrt(-1)`
+- `log(0)`
+- `acos(2)`
+- `fact(5.5)`
+
+### 3) Division by zero
+
+- `1 / 0`
+- `mod(10, 0)`
+- `fmod(10, 0)`
+
+will raise division-style errors.
+
+### 4) Python version compatibility
+
+Functions like `math.perm` and `math.comb` require newer Python versions.
+Use Python 3.8+ (preferably modern 3.x).
+
+### 5) Import path dependency
+
+Running from repo root with `python Main/main.py` may fail depending on environment/module path handling.
+Safest path is:
 
 ```bash
-python calculator.py
+cd Main
+python main.py
 ```
-
-If your entry file is different, replace `calculator.py` with `main.py` or your actual filename.
 
 ---
 
-## Usage
+## Possible errors and why they happen
 
-### Interactive Mode
+### `NameError`
+Unknown function/symbol used.
 
-Typical flow:
-
-1. Start the program.
-2. Enter numbers and operation choice.
-3. View result.
-4. Continue or exit.
-
-### One-Line Expression Mode
-
-If implemented, you may enter an expression directly (e.g., `2 + 2`).
-
-### Examples
+Example:
 
 ```text
-Enter first number: 10
-Enter operation (+, -, *, /): /
-Enter second number: 2
-Result: 5.0
+unknown_function(5)
 ```
+
+### `SyntaxError`
+Expression syntax is invalid.
+
+Example:
 
 ```text
-Enter first number: 8
-Enter operation (+, -, *, /): /
-Enter second number: 0
-Error: Division by zero is not allowed.
+2 + * 3
 ```
 
----
+### `ZeroDivisionError`
+Division/modulo by zero.
 
-## Supported Operations
+### `ValueError`
+Invalid argument value for a valid function.
 
-| Operation | Symbol | Example | Result |
-|----------|--------|---------|--------|
-| Addition | `+` | `2 + 3` | `5` |
-| Subtraction | `-` | `7 - 4` | `3` |
-| Multiplication | `*` | `6 * 5` | `30` |
-| Division | `/` | `9 / 3` | `3.0` |
-| Modulus* | `%` | `10 % 3` | `1` |
-| Power* | `**` or `^` | `2 ** 3` | `8` |
+Examples:
 
-> `*` Only if implemented in your current code.
+- `sqrt(-9)`
+- `log(-1)`
 
----
+### `TypeError`
+Wrong argument type/count.
 
-## Input Rules & Validation
+Examples:
 
-To keep the calculator reliable, apply these rules:
+- `gcd(5)`
+- `fact(2.2)`
 
-- Accept integers and floats (e.g., `5`, `-3`, `4.25`).
-- Reject empty inputs.
-- Reject non-numeric input for number fields (`abc`, `4a`, etc.).
-- Validate operation symbols before calculation.
-- Handle whitespace safely (`"  5  "` should parse as `5` when possible).
-
-Recommended parsing approach:
-
-- Use `try/except` around `float()` conversion.
-- Normalize operation input via `.strip()`.
+### `KeyboardInterrupt` / `EOFError`
+User interrupted input (`Ctrl+C` / `Ctrl+D` depending terminal).
 
 ---
 
-## Warnings & Safety Notes
+## Known limitations
 
-### 1) Division by Zero
-
-- Never allow dividing by zero.
-- Show clear message and continue safely.
-
-### 2) Invalid Numeric Input
-
-- Users can enter unexpected values.
-- Always validate before computing.
-
-### 3) Unsupported Operations
-
-- If user enters unknown operator, show supported options.
-
-### 4) Floating-Point Precision
-
-- Python float can produce values like `0.30000000000000004`.
-- This is normal binary floating-point behavior.
-- Optionally format results (e.g., `round(result, 10)`).
-
-### 5) Very Large Numbers
-
-- Extremely large input may be slow or produce `inf` in float contexts.
-- Consider adding upper bounds if needed.
-
-### 6) Keyboard Interrupt / Forced Exit
-
-- `Ctrl + C` can interrupt execution.
-- Handle `KeyboardInterrupt` gracefully to avoid ugly tracebacks.
-
-### 7) Security Warning (If Using `eval`)
-
-If your code uses `eval()` for expression parsing:
-
-- **Do not** pass raw user input directly to `eval`.
-- This can execute arbitrary code and is unsafe.
-- Prefer manual parsing or a safe expression parser.
-
----
-
-## Possible Errors & Troubleshooting
-
-### Error: `ValueError: could not convert string to float`
-
-**Cause:** Non-numeric value entered where number is expected.
-
-**Fix:**
-- Ensure input is numeric.
-- Add/verify `try/except ValueError` in parsing logic.
-
-### Error: `ZeroDivisionError`
-
-**Cause:** Dividing by zero.
-
-**Fix:**
-- Check denominator before division.
-- Return user-friendly warning instead of crashing.
-
-### Error: `File not found` when running script
-
-**Cause:** Wrong filename or not in project directory.
-
-**Fix:**
-- Confirm script name and location.
-- Run from repository root:
-  ```bash
-  cd Python-Calculator-CLI
-  python calculator.py
-  ```
-
-### Program exits unexpectedly
-
-**Cause:** Unhandled exception or keyboard interrupt.
-
-**Fix:**
-- Add top-level exception handling for predictable exits.
-- Log or print clean error messages.
-
-### Operation not recognized
-
-**Cause:** Unsupported operator input.
-
-**Fix:**
-- Display valid operators each time input is requested.
-
----
-
-## Edge Cases
-
-- `0 / n` should return `0.0` when `n != 0`
-- Negative values: `-5 + -3`
-- Decimal arithmetic: `1.2 * 3.4`
-- Repeated operations in loop without memory leaks
-- Inputs with spaces: `"   42   "`
-- Quick exit keywords: `q`, `quit`, `exit` (if implemented)
-
----
-
-## Testing Guide
-
-You can test manually with this checklist:
-
-- [ ] Add two positive integers
-- [ ] Subtract resulting in negative number
-- [ ] Multiply decimals
-- [ ] Divide valid values
-- [ ] Attempt division by zero
-- [ ] Enter invalid first number
-- [ ] Enter invalid second number
-- [ ] Enter invalid operator
-- [ ] Perform multiple operations in one session
-- [ ] Exit command works cleanly
-
-### Optional unit test ideas
-
-- Test each operation function independently.
-- Test exception handling for bad input.
-- Test operation dispatcher with supported/unsupported operators.
-
----
-
-## Performance Notes
-
-- This CLI is lightweight and fast for normal input sizes.
-- Complexity is effectively O(1) per calculation.
-- Biggest reliability factor is input validation, not compute speed.
-
----
-
-## Limitations
-
-- No GUI (command-line only)
-- No calculation history (unless added)
-- No scientific functions by default (sin/cos/log)
-- Float precision limitations inherited from Python numeric model
-
----
-
-## Roadmap
-
-Potential upgrades:
-
-- [ ] Add scientific calculator mode
-- [ ] Add expression parser without `eval`
-- [ ] Add calculation history
-- [ ] Add memory operations (`M+`, `M-`, `MR`, `MC`)
-- [ ] Add unit tests with `pytest`
-- [ ] Add CI workflow (GitHub Actions)
-- [ ] Package as installable CLI (`pip`)
-
----
-
-## Contributing
-
-Contributions are welcome.
-
-1. Fork the repository
-2. Create a feature branch
-3. Commit your changes
-4. Open a pull request
-
-Please keep code simple, tested, and well-documented.
+- No history persistence
+- No unit tests in repository currently
+- No packaging metadata (`requirements.txt` / `pyproject.toml`) yet
+- `eval`-based design (even restricted) may not be ideal for maximum security
 
 ---
 
 ## License
 
-No license file detected by default.
-
-If you want open-source reuse, add a `LICENSE` file (e.g., MIT).
-
----
-
-## Author
-
-**Muhammad Hussnain**
-
-GitHub: [@DevMuhammadHussnain](https://github.com/DevMuhammadHussnain)
-
----
-
-If this project helped you, consider giving it a ⭐ on GitHub.
+This project includes an **MIT License** in `LICENSE`.
